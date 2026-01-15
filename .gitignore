@@ -1,0 +1,18 @@
+# Dépendances Node (C'est ce qui cause tes warnings)
+frontend/node_modules/
+node_modules/
+
+# Environnements virtuels Python
+backend/venv/
+venv/
+.env
+__pycache__/
+
+# Base de données et Modèle IA (optionnel sur GitHub)
+*.db
+*.pkl
+
+# Divers
+.DS_Store
+dist/
+build/

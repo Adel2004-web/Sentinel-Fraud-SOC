@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: sentinel-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/fraude_detection.db:/app/fraude_detection.db
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: sentinel-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WDS_SOCKET_PORT=3000
+    stdin_open: true # Nécessaire pour React en mode interactif
+    depends_on:
+      - backend
